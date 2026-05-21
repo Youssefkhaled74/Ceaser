@@ -7,7 +7,6 @@ use App\Models\QRCodeBatch;
 use Illuminate\Bus\Queueable;
 use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
-use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\Heading;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\ActionFields;
@@ -34,10 +33,6 @@ class GenerateQRCodesBatch extends Action implements ShouldQueue
                 ->step(1)
                 ->default(1)
                 ->rules('required', 'integer', 'min:1'),
-
-            Date::make('Warranty Expires At', 'warranty_at')
-                ->default(now()->addYear())
-                ->rules('required', 'date'),
 
             Number::make('User Points', 'user_points')
                 ->default(0)
@@ -70,7 +65,6 @@ class GenerateQRCodesBatch extends Action implements ShouldQueue
             // ✅ We pass 'count' and let the QRCode model handle all generation
             QRCode::create([
                 'product_id'         => $product->id,
-                'warranty_at'        => $fields->warranty_at,
                 'status'             => false,
                 'user_points'        => $fields->user_points,
                 'technician_points'  => $fields->technician_points,

@@ -57,6 +57,30 @@ class Category extends Resource
                 ->help(__('Enter exactly 2 digits (00-99)'))
                 ->sortable(),
 
+            Select::make(__('Warranty Period'), 'warranty_days')
+                ->options([
+                    180 => __('6 Months'),
+                    365 => __('1 Year'),
+                    730 => __('2 Years'),
+                    1095 => __('3 Years'),
+                    1825 => __('5 Years'),
+                ])
+                ->default(365)
+                ->rules('required')
+                ->sortable()
+                ->displayUsingLabels(),
+
+            Text::make(__('Warranty Period'), function () {
+                $labels = [
+                    180 => __('6 Months'),
+                    365 => __('1 Year'),
+                    730 => __('2 Years'),
+                    1095 => __('3 Years'),
+                    1825 => __('5 Years'),
+                ];
+                return $labels[$this->warranty_days] ?? $this->warranty_days . ' ' . __('days');
+            })->onlyOnIndex(),
+
             Select::make(__('Type'), 'type')
                 ->options([
                     'product' => __('Product'),

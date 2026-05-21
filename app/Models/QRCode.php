@@ -99,17 +99,18 @@ class QRCode extends Model
             if ($model->product_id) {
                 $product = Product::with('category')->find($model->product_id);
                 $categoryCode = $product->category->code ?? '00';
-                $warrantyDays = $product->warranty_days ?? 365;
-                // $model->category_id = $product->category_id;
+                $warrantyDays = $product->category->warranty_days ?? 365;
             } elseif ($model->category_id) {
                 $category = Category::find($model->category_id);
                 $categoryCode = $category->code ?? '00';
+                $warrantyDays = $category->warranty_days ?? 365;
             }
 
             $randomDigits = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
             $model->code = $yearCode . $categoryCode . $randomDigits;
 
-            $model->warranty_at = now()->addDays($warrantyDays);
+            // Warranty starts when user scans - set at creation time
+            $model->warranty_at = null;
             $model->points = $model->user_points;
             $model->technician_points = $model->technician_points ?? $model->user_points;
             $model->vendor_points = $model->vendor_points ?? $model->user_points;
@@ -158,10 +159,11 @@ class QRCode extends Model
 
         if ($product) {
             $categoryCode = $product->category->code ?? '00';
-            $warrantyDays = $product->warranty_days ?? 365;
+            $warrantyDays = $product->category->warranty_days ?? 365;
         } elseif ($categoryId) {
             $category = Category::find($categoryId);
             $categoryCode = $category->code ?? '00';
+            $warrantyDays = $category->warranty_days ?? 365;
         }
 
         for ($i = 1; $i < $count; $i++) {
@@ -175,7 +177,7 @@ class QRCode extends Model
                 'code'               => $yearCode . $categoryCode . $randomDigits,
                 'product_id'         => $product?->id,
                 'category_id'        => $categoryId ?? $product?->category_id,
-                'warranty_at'        => now()->addDays($warrantyDays),
+                'warranty_at'        => null,
                 'status'             => 0,
                 'batch_id'           => $this->batch_id,
             ]);

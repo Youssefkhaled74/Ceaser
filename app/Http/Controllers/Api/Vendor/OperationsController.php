@@ -216,14 +216,14 @@ class OperationsController extends Controller
             $products = $query->paginate($perPage);
 
             $formattedProducts = $products->map(function ($qr) {
-                $warrantyStatus = now()->lt($qr->warranty_at) ? 'Valid' : 'Expired';
+                $warrantyStatus = $qr->warranty_at && now()->lt($qr->warranty_at) ? 'Valid' : 'Expired';
                 
                 return [
                     'qr_code' => $qr->code,
                     'scanned_at' => $qr->user_scanned_at->format('Y-m-d H:i:s'),
                     'warranty' => [
                         'status' => $warrantyStatus,
-                        'expiry_date' => $qr->warranty_at->format('Y-m-d'),
+                        'expiry_date' => $qr->warranty_at?->format('Y-m-d'),
                         'days_remaining' => $warrantyStatus === 'Valid' ? now()->diffInDays($qr->warranty_at) : 0
                     ],
                     'product' => [

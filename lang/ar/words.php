@@ -317,5 +317,12 @@ return [
     // ---
     'msgRestoreNewsAr' => 'تمت استعادة خبر بواسطة ',
     'msgRestoreNewsEn' => 'News restored by ',
-    // ============ End logs Page =======================
+    // ============ Warranty =======================
+    'Warranty Period' => 'مدة الضمان',
+    '6 Months' => '6 شهور',
+    '1 Year' => 'سنة',
+    '2 Years' => 'سنتين',
+    '3 Years' => '3 سنين',
+    '5 Years' => '5 سنين',
+    'days' => 'يوم',
 ];

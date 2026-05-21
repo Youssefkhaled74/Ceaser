@@ -45,11 +45,13 @@ class OperationController extends Controller
                 return $this->errorResponse(422, __('words.qr_code_already_scanned_by_user'));
             }
 
+            $warrantyDays = $qr->product?->category?->warranty_days ?? $qr->category?->warranty_days ?? 365;
+
             $qr->update([
                 'user_id' => $user->id,
                 'user_scanned' => true,
                 'user_scanned_at' => now(),
-                'warranty_at' => now()->addDays($qr->warranty_at) // Get warranty from product
+                'warranty_at' => now()->addDays($warrantyDays)
             ]);
 
             if ($qr->user_scanned && $qr->technician_scanned && $qr->vendor_scanned) {
@@ -65,6 +67,8 @@ class OperationController extends Controller
 
             DB::commit();
 
+            $qr->refresh();
+
             $result = [
                 "total_user_points" => $user->point,
                 "earned_points" => $qr->user_points,
@@ -75,9 +79,9 @@ class OperationController extends Controller
                     "fully_activated" => $qr->status == 1
                 ],
                 "warranty_info" => [
-                    "start_date" => $qr->warranty_at->format('Y-m-d'),
-                    "days" => $qr->warranty_at,
-                    "end_date" => $qr->warranty_at->addDays($qr->warranty_at)->format('Y-m-d')
+                    "start_date" => $qr->user_scanned_at->format('Y-m-d'),
+                    "days" => $warrantyDays,
+                    "end_date" => $qr->warranty_at->format('Y-m-d')
                 ],
                 "product" => [
                     "name" => $qr->product->name ?? 'No Product',
@@ -122,11 +126,13 @@ class OperationController extends Controller
 				return $this->errorResponse(422, __('words.qr_code_already_scanned_by_user'));
 			}
 
+			$warrantyDays = $qr->product?->category?->warranty_days ?? $qr->category?->warranty_days ?? 365;
+
 			$qr->update([
 				'user_id' => $user->id,
 				'user_scanned' => true,
 				'user_scanned_at' => now(),
-				'warranty_at' => now()->addDays($qr->warranty_at) // Get warranty from product
+				'warranty_at' => now()->addDays($warrantyDays)
 			]);
 
 			if ($qr->user_scanned && $qr->technician_scanned && $qr->vendor_scanned) {
@@ -142,7 +148,9 @@ class OperationController extends Controller
 
 			DB::commit();
 
-			$result = [
+			$qr->refresh();
+
+		$result = [
 				"title"       => __('words.qrcode-title'),
 				"sub_title"   => __('words.qrcode-sub_title'),
 				"description" => __('words.qrcode-description'),
@@ -156,9 +164,9 @@ class OperationController extends Controller
 					"fully_activated" => $qr->status == 1
 				],
 				"warranty_info" => [
-					"start_date" => $qr->warranty_at->format('Y-m-d'),
-					"days" => $qr->warranty_at,
-					"end_date" => $qr->warranty_at->addDays($qr->warranty_at)->format('Y-m-d')
+					"start_date" => $qr->user_scanned_at->format('Y-m-d'),
+					"days" => $warrantyDays,
+					"end_date" => $qr->warranty_at->format('Y-m-d')
 				],
 				"product" => [
 					"name" => $qr->product->name ?? 'No Product',
@@ -247,14 +255,14 @@ class OperationController extends Controller
             $products = $query->paginate($perPage);
 
             $formattedProducts = $products->map(function ($qr) {
-                $warrantyStatus = now()->lt($qr->warranty_at) ? 'Valid' : 'Expired';
+                $warrantyStatus = $qr->warranty_at && now()->lt($qr->warranty_at) ? 'Valid' : 'Expired';
                 
                 return [
                     'qr_code' => $qr->code,
                     'scanned_at' => $qr->user_scanned_at->format('Y-m-d H:i:s'),
                     'warranty' => [
                         'status' => $warrantyStatus,
-                        'expiry_date' => $qr->warranty_at->format('Y-m-d'),
+                        'expiry_date' => $qr->warranty_at?->format('Y-m-d'),
                         'days_remaining' => $warrantyStatus === 'Valid' ? now()->diffInDays($qr->warranty_at) : 0
                     ],
                     'product' => [

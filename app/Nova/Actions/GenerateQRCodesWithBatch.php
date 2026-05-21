@@ -11,7 +11,6 @@ use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Fields\BelongsTo;
-use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -45,7 +44,6 @@ class GenerateQRCodesWithBatch extends Action
                     'user_points'        => $fields->user_points ?? 0,
                     'technician_points'  => $fields->technician_points ?? 0,
                     'vendor_points'      => $fields->vendor_points ?? 0,
-                    'warranty_at'        => $fields->warranty_at ?? now()->addYear(),
                     'batch_id'           => $batch->id,
                 ]);
                 $totalGenerated++;
@@ -82,9 +80,6 @@ class GenerateQRCodesWithBatch extends Action
                 ->default(0)
                 ->rules('nullable', 'integer', 'min:0'),
 
-            Date::make('Warranty Expires At', 'warranty_at')
-                ->default(now()->addYear())
-                ->rules('required', 'date'),
         ];
     }
 }
