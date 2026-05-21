@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\Gravatar;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use App\Nova\Filters\UserScanFilter;
 
 class User extends Resource
 {
@@ -61,6 +63,8 @@ class User extends Resource
                 ->onlyOnForms()
                 ->creationRules('required', Rules\Password::defaults(),'min:8')
                 ->updateRules('nullable', Rules\Password::defaults()),
+
+            HasMany::make('Scanned QR Codes', 'qrCodes', \App\Nova\QRCode::class),
         ];
     }
 
@@ -83,7 +87,9 @@ class User extends Resource
      */
     public function filters(NovaRequest $request)
     {
-        return [];
+        return [
+            new UserScanFilter,
+        ];
     }
 
     /**
