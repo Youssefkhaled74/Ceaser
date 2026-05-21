@@ -76,4 +76,9 @@ class User extends Authenticatable implements HasMedia, JWTSubject
     {
         return $this->belongsToMany(Branch::class, 'favorites', 'user_id', 'branch_id')->withTimestamps();
     }
+
+    public function qrCodes()
+    {
+        return $this->hasMany(QRCode::class, 'user_id');
+    }
 }

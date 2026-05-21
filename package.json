@@ -1,28 +1,28 @@
 {
-    "private": true,
-    "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "build-LocalizationSwitcher": "cd nova-components/LocalizationSwitcher && npm run dev",
-        "build-LocalizationSwitcher-prod": "cd nova-components/LocalizationSwitcher && npm run prod",
-        "build-GoogleMap": "cd nova-components/GoogleMap && npm run dev",
-        "build-GoogleMap-prod": "cd nova-components/GoogleMap && npm run prod",
-        "build-MapSearch": "cd nova-components/MapSearch && npm run dev",
-        "build-MapSearch-prod": "cd nova-components/MapSearch && npm run prod",
-        "build-CustomButtonTool": "cd nova-components/CustomButtonTool && npm run dev",
-        "build-CustomButtonTool-prod": "cd nova-components/CustomButtonTool && npm run prod",
-        "build-CustomButtonField": "cd nova-components/CustomButtonField && npm run dev",
-        "build-CustomButtonField-prod": "cd nova-components/CustomButtonField && npm run prod",
-        "build-CustomButtonCard": "cd nova-components/CustomButtonCard && npm run dev",
-        "build-CustomButtonCard-prod": "cd nova-components/CustomButtonCard && npm run prod"
-    },
-    "devDependencies": {
-        "axios": "^1.1.2",
-        "laravel-vite-plugin": "^0.7.2",
-        "vite": "^4.0.0"
-    },
-    "dependencies": {
-        "jsbarcode": "^3.11.6",
-        "qrcode": "^1.5.4"
-    }
+  "private": true,
+  "scripts": {
+    "dev": "node init && vite",
+    "build": "node init && vite build",
+    "build-LocalizationSwitcher": "node init && cd nova-components/LocalizationSwitcher && npm run dev",
+    "build-LocalizationSwitcher-prod": "node init && cd nova-components/LocalizationSwitcher && npm run prod",
+    "build-GoogleMap": "node init && cd nova-components/GoogleMap && npm run dev",
+    "build-GoogleMap-prod": "node init && cd nova-components/GoogleMap && npm run prod",
+    "build-MapSearch": "node init && cd nova-components/MapSearch && npm run dev",
+    "build-MapSearch-prod": "node init && cd nova-components/MapSearch && npm run prod",
+    "build-CustomButtonTool": "node init && cd nova-components/CustomButtonTool && npm run dev",
+    "build-CustomButtonTool-prod": "node init && cd nova-components/CustomButtonTool && npm run prod",
+    "build-CustomButtonField": "node init && cd nova-components/CustomButtonField && npm run dev",
+    "build-CustomButtonField-prod": "node init && cd nova-components/CustomButtonField && npm run prod",
+    "build-CustomButtonCard": "node init && cd nova-components/CustomButtonCard && npm run dev",
+    "build-CustomButtonCard-prod": "node init && cd nova-components/CustomButtonCard && npm run prod"
+  },
+  "devDependencies": {
+    "axios": "^1.1.2",
+    "laravel-vite-plugin": "^0.7.2",
+    "vite": "^4.0.0"
+  },
+  "dependencies": {
+    "jsbarcode": "^3.11.6",
+    "qrcode": "^1.5.4"
+  }
 }
